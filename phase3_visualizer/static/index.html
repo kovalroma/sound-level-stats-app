@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sound Level Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1>Sound Level Monitor</h1>
+      <div id="health-badge" class="badge badge--starting">connecting...</div>
+    </header>
+
+    <div class="controls">
+      <div class="presets">
+        <button class="preset-btn active" data-range="1h">1h</button>
+        <button class="preset-btn" data-range="6h">6h</button>
+        <button class="preset-btn" data-range="24h">24h</button>
+        <button class="preset-btn" data-range="7d">7d</button>
+      </div>
+      <div class="custom-range">
+        <label>From <input type="datetime-local" id="custom-from"></label>
+        <label>To <input type="datetime-local" id="custom-to"></label>
+        <button id="custom-go">Go</button>
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      <canvas id="chart"></canvas>
+      <div id="chart-empty" class="chart-empty hidden">No data for this time range</div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-label">Min</span>
+        <span class="stat-value" id="stat-min">—</span>
+        <span class="stat-unit">dB</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Avg</span>
+        <span class="stat-value" id="stat-avg">—</span>
+        <span class="stat-unit">dB</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Max</span>
+        <span class="stat-value" id="stat-max">—</span>
+        <span class="stat-unit">dB</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Samples</span>
+        <span class="stat-value" id="stat-count">—</span>
+      </div>
+    </div>
+
+    <div class="export-bar">
+      <button id="export-btn">Export CSV</button>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
