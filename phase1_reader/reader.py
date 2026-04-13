@@ -16,6 +16,7 @@ import re
 import sqlite3
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 from bleak import BleakClient, BleakScanner
@@ -92,6 +93,8 @@ async def run(address: str, conn: sqlite3.Connection, stop_event: asyncio.Event)
         if match:
             db_value = float(match.group(1))
             _buffer.append((ts, db_value))
+            dt = datetime.fromtimestamp(ts / 1000).strftime("%H:%M:%S.%f")[:-3]
+            print(f"[{dt}]  {db_value:6.1f} dBA", flush=True)
 
     writer_task = asyncio.create_task(batch_writer(conn, stop_event))
     try:
